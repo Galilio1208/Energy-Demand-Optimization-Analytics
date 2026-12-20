@@ -1,0 +1,7 @@
+policy,month,days,events,targets,hits,wrong_hour,cap_exhausted,below_threshold,off_target_calls
+Fixed,07,124,15,9,7,0,0,2,8
+Fixed,08,124,14,15,8,2,1,4,4
+Fixed,09,120,6,16,6,0,6,4,0
+Paced,07,124,13,9,6,0,0,3,7
+Paced,08,124,18,15,8,1,0,6,9
+Paced,09,120,16,16,8,1,7,0,7

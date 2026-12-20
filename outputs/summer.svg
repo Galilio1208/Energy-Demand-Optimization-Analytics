@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 526" width="1000" height="526" role="img" aria-labelledby="title desc">
+<title id="title">Summer contribution and peak coverage by dispatch policy</title>
+<desc id="desc">Each year compares modeled dollars per enrolled megawatt, target peak hours covered and total events called. Full values in annual.csv.</desc>
+<rect width="1000" height="526" rx="14" fill="#F6F9FA"/>
+<g font-family="DejaVu Sans, Arial, sans-serif">
+<text x="36" y="39" font-size="14" fill="#086A69" font-weight="700" text-anchor="start">CALIFORNIA ISO    /    JUL–SEP   2022–25</text>
+<text x="35" y="79" font-size="32" fill="#102840" font-weight="700" text-anchor="start">Summer margin by policy</text>
+<circle cx="733" cy="66" r="7" fill="#086A69"/>
+<text x="751" y="72" font-size="18" fill="#102840" font-weight="700" text-anchor="start">Fixed</text>
+<rect x="840" y="59" width="14" height="14" fill="#AE421C"/>
+<text x="865" y="72" font-size="18" fill="#102840" font-weight="700" text-anchor="start">Paced</text>
+<line x1="36" y1="101" x2="964" y2="101" stroke="#CBD6DE" stroke-width="1"/>
+<text x="36" y="132" font-size="16" fill="#102840" font-weight="700" text-anchor="start">Year</text>
+<text x="152" y="132" font-size="16" fill="#102840" font-weight="700" text-anchor="start">Modeled contribution per enrolled MW</text>
+<text x="781" y="132" font-size="16" fill="#102840" font-weight="700" text-anchor="middle">Hits / 10</text>
+<text x="912" y="132" font-size="16" fill="#102840" font-weight="700" text-anchor="middle">Calls / 12</text>
+<text x="185.0" y="164" font-size="14" fill="#42596C" font-weight="400" text-anchor="middle">−$10k</text>
+<line x1="185.0" y1="176" x2="185.0" y2="453" stroke="#CBD6DE" stroke-width="1"/>
+<text x="345.0" y="164" font-size="14" fill="#42596C" font-weight="400" text-anchor="middle">$0</text>
+<line x1="345.0" y1="176" x2="345.0" y2="453" stroke="#42596C" stroke-width="1"/>
+<text x="505.0" y="164" font-size="14" fill="#42596C" font-weight="400" text-anchor="middle">$10k</text>
+<line x1="505.0" y1="176" x2="505.0" y2="453" stroke="#CBD6DE" stroke-width="1"/>
+<text x="665.0" y="164" font-size="14" fill="#42596C" font-weight="400" text-anchor="middle">$20k</text>
+<line x1="665.0" y1="176" x2="665.0" y2="453" stroke="#CBD6DE" stroke-width="1"/>
+<line x1="705" y1="116" x2="705" y2="453" stroke="#CBD6DE" stroke-width="1"/>
+<text x="36" y="217" font-size="18" fill="#102840" font-weight="700" text-anchor="start">2022</text>
+<line x1="345.0" y1="198" x2="587.4" y2="198" stroke="#086A69" stroke-width="3"/>
+<circle cx="587.4" cy="198" r="7" fill="#086A69"/>
+<text x="601.4" y="203" font-size="15" fill="#086A69" font-weight="700" text-anchor="start">$15,150</text>
+<circle cx="765" cy="198" r="7" fill="#086A69"/>
+<text x="784" y="203" font-size="16" fill="#086A69" font-weight="700" text-anchor="start">8</text>
+<circle cx="896" cy="198" r="7" fill="#086A69"/>
+<text x="915" y="203" font-size="16" fill="#086A69" font-weight="700" text-anchor="start">12</text>
+<line x1="345.0" y1="224" x2="342.6" y2="224" stroke="#AE421C" stroke-width="3"/>
+<rect x="335.6" y="217" width="14" height="14" fill="#AE421C"/>
+<text x="328.6" y="229" font-size="15" fill="#AE421C" font-weight="700" text-anchor="end">−$150</text>
+<rect x="758" y="217" width="14" height="14" fill="#AE421C"/>
+<text x="784" y="229" font-size="16" fill="#AE421C" font-weight="700" text-anchor="start">5</text>
+<rect x="889" y="217" width="14" height="14" fill="#AE421C"/>
+<text x="915" y="229" font-size="16" fill="#AE421C" font-weight="700" text-anchor="start">12</text>
+<text x="36" y="286" font-size="18" fill="#102840" font-weight="700" text-anchor="start">2023</text>
+<line x1="36" y1="245" x2="964" y2="245" stroke="#CBD6DE" stroke-width="1"/>
+<line x1="345.0" y1="267" x2="454.8" y2="267" stroke="#086A69" stroke-width="3"/>
+<circle cx="454.8" cy="267" r="7" fill="#086A69"/>
+<text x="468.8" y="272" font-size="15" fill="#086A69" font-weight="700" text-anchor="start">$6,862.50</text>
+<circle cx="765" cy="267" r="7" fill="#086A69"/>
+<text x="784" y="272" font-size="16" fill="#086A69" font-weight="700" text-anchor="start">6</text>
+<circle cx="896" cy="267" r="7" fill="#086A69"/>
+<text x="915" y="272" font-size="16" fill="#086A69" font-weight="700" text-anchor="start">9</text>
+<line x1="345.0" y1="293" x2="352.8" y2="293" stroke="#AE421C" stroke-width="3"/>
+<rect x="345.8" y="286" width="14" height="14" fill="#AE421C"/>
+<text x="366.8" y="298" font-size="15" fill="#AE421C" font-weight="700" text-anchor="start">$487.50</text>
+<rect x="758" y="286" width="14" height="14" fill="#AE421C"/>
+<text x="784" y="298" font-size="16" fill="#AE421C" font-weight="700" text-anchor="start">5</text>
+<rect x="889" y="286" width="14" height="14" fill="#AE421C"/>
+<text x="915" y="298" font-size="16" fill="#AE421C" font-weight="700" text-anchor="start">11</text>
+<text x="36" y="355" font-size="18" fill="#102840" font-weight="700" text-anchor="start">2024</text>
+<line x1="36" y1="314" x2="964" y2="314" stroke="#CBD6DE" stroke-width="1"/>
+<line x1="345.0" y1="336" x2="342.6" y2="336" stroke="#086A69" stroke-width="3"/>
+<circle cx="342.6" cy="336" r="7" fill="#086A69"/>
+<text x="328.6" y="341" font-size="15" fill="#086A69" font-weight="700" text-anchor="end">−$150</text>
+<circle cx="765" cy="336" r="7" fill="#086A69"/>
+<text x="784" y="341" font-size="16" fill="#086A69" font-weight="700" text-anchor="start">5</text>
+<circle cx="896" cy="336" r="7" fill="#086A69"/>
+<text x="915" y="341" font-size="16" fill="#086A69" font-weight="700" text-anchor="start">12</text>
+<line x1="345.0" y1="362" x2="505.8" y2="362" stroke="#AE421C" stroke-width="3"/>
+<rect x="498.8" y="355" width="14" height="14" fill="#AE421C"/>
+<text x="519.8" y="367" font-size="15" fill="#AE421C" font-weight="700" text-anchor="start">$10,050</text>
+<rect x="758" y="355" width="14" height="14" fill="#AE421C"/>
+<text x="784" y="367" font-size="16" fill="#AE421C" font-weight="700" text-anchor="start">7</text>
+<rect x="889" y="355" width="14" height="14" fill="#AE421C"/>
+<text x="915" y="367" font-size="16" fill="#AE421C" font-weight="700" text-anchor="start">12</text>
+<text x="36" y="424" font-size="18" fill="#102840" font-weight="700" text-anchor="start">2025</text>
+<line x1="36" y1="383" x2="964" y2="383" stroke="#CBD6DE" stroke-width="1"/>
+<line x1="345.0" y1="405" x2="199.8" y2="405" stroke="#086A69" stroke-width="3"/>
+<circle cx="199.8" cy="405" r="7" fill="#086A69"/>
+<text x="185.8" y="410" font-size="15" fill="#086A69" font-weight="700" text-anchor="end">−$9,075</text>
+<circle cx="765" cy="405" r="7" fill="#086A69"/>
+<text x="784" y="410" font-size="16" fill="#086A69" font-weight="700" text-anchor="start">2</text>
+<circle cx="896" cy="405" r="7" fill="#086A69"/>
+<text x="915" y="410" font-size="16" fill="#086A69" font-weight="700" text-anchor="start">2</text>
+<line x1="345.0" y1="431" x2="342.6" y2="431" stroke="#AE421C" stroke-width="3"/>
+<rect x="335.6" y="424" width="14" height="14" fill="#AE421C"/>
+<text x="328.6" y="436" font-size="15" fill="#AE421C" font-weight="700" text-anchor="end">−$150</text>
+<rect x="758" y="424" width="14" height="14" fill="#AE421C"/>
+<text x="784" y="436" font-size="16" fill="#AE421C" font-weight="700" text-anchor="start">5</text>
+<rect x="889" y="424" width="14" height="14" fill="#AE421C"/>
+<text x="915" y="436" font-size="16" fill="#AE421C" font-weight="700" text-anchor="start">12</text>
+<line x1="36" y1="463" x2="964" y2="463" stroke="#CBD6DE" stroke-width="1"/>
+<text x="36" y="491" font-size="15" fill="#102840" font-weight="400" text-anchor="start">Each hit covers the highest demand hour on one of the summer’s ten peak days.</text>
+<text x="36" y="513" font-size="13" fill="#42596C" font-weight="400" text-anchor="start">U.S. EIA-930 demand and forecasts   /   Illustrative contract   /   USD 250 per MWh curtailed</text>
+</g></svg>

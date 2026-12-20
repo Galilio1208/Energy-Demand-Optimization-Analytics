@@ -1,0 +1,628 @@
+<?xml version='1.0' encoding='utf-8'?>
+<workbook version="26.1" original-version="26.1" source-build="0.0.0 (0000.0.0.0)" source-platform="win" xmlns:user="http://www.tableausoftware.com/xml/user">
+  <document-format-change-manifest>
+    <ManifestByVersion />
+  </document-format-change-manifest>
+  <style-theme name="clean" />
+  <datasources>
+    <datasource name="federated.ciso" caption="CISO summer replay" inline="true" version="26.1">
+      <connection class="federated">
+        <named-connections>
+          <named-connection caption="annual" name="textscan.annual">
+            <connection class="textscan" directory="Data" filename="annual.csv" password="" server="" />
+          </named-connection>
+        </named-connections>
+        <relation connection="textscan.annual" name="annual.csv" table="[annual#csv]" type="table">
+          <columns header="yes" separator="," character-set="UTF-8" locale="en_US">
+            <column datatype="string" name="policy" ordinal="0" />
+            <column datatype="integer" name="year" ordinal="1" />
+            <column datatype="integer" name="calls" ordinal="2" />
+            <column datatype="integer" name="hits" ordinal="3" />
+            <column datatype="integer" name="wrong_hour" ordinal="4" />
+            <column datatype="integer" name="no_call" ordinal="5" />
+            <column datatype="integer" name="missed_after_cap" ordinal="6" />
+            <column datatype="real" name="margin_usd_per_mw" ordinal="7" />
+          </columns>
+        </relation>
+        <metadata-records>
+          <metadata-record class="capability">
+            <remote-name />
+            <remote-type>0</remote-type>
+            <parent-name>[annual.csv]</parent-name>
+            <remote-alias />
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute name="character-set" datatype="string">"UTF-8"</attribute>
+              <attribute name="collation" datatype="string">"en_US"</attribute>
+              <attribute name="field-delimiter" datatype="string">","</attribute>
+              <attribute name="header-row" datatype="string">"true"</attribute>
+              <attribute name="locale" datatype="string">"en_US"</attribute>
+              <attribute name="single-char" datatype="string">""</attribute>
+            </attributes>
+          </metadata-record>
+          <metadata-record class="column">
+            <remote-name>policy</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[policy]</local-name>
+            <parent-name>[annual.csv]</parent-name>
+            <remote-alias>policy</remote-alias>
+            <ordinal>0</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>false</contains-null>
+            <object-id>[annual_33C1F51580A848059FDE90B2A8A637F7]</object-id>
+          </metadata-record>
+          <metadata-record class="column">
+            <remote-name>year</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[year]</local-name>
+            <parent-name>[annual.csv]</parent-name>
+            <remote-alias>year</remote-alias>
+            <ordinal>1</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>false</contains-null>
+            <object-id>[annual_33C1F51580A848059FDE90B2A8A637F7]</object-id>
+          </metadata-record>
+          <metadata-record class="column">
+            <remote-name>calls</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[calls]</local-name>
+            <parent-name>[annual.csv]</parent-name>
+            <remote-alias>calls</remote-alias>
+            <ordinal>2</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>false</contains-null>
+            <object-id>[annual_33C1F51580A848059FDE90B2A8A637F7]</object-id>
+          </metadata-record>
+          <metadata-record class="column">
+            <remote-name>hits</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[hits]</local-name>
+            <parent-name>[annual.csv]</parent-name>
+            <remote-alias>hits</remote-alias>
+            <ordinal>3</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>false</contains-null>
+            <object-id>[annual_33C1F51580A848059FDE90B2A8A637F7]</object-id>
+          </metadata-record>
+          <metadata-record class="column">
+            <remote-name>wrong_hour</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[wrong_hour]</local-name>
+            <parent-name>[annual.csv]</parent-name>
+            <remote-alias>wrong_hour</remote-alias>
+            <ordinal>4</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>false</contains-null>
+            <object-id>[annual_33C1F51580A848059FDE90B2A8A637F7]</object-id>
+          </metadata-record>
+          <metadata-record class="column">
+            <remote-name>no_call</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[no_call]</local-name>
+            <parent-name>[annual.csv]</parent-name>
+            <remote-alias>no_call</remote-alias>
+            <ordinal>5</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>false</contains-null>
+            <object-id>[annual_33C1F51580A848059FDE90B2A8A637F7]</object-id>
+          </metadata-record>
+          <metadata-record class="column">
+            <remote-name>missed_after_cap</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[missed_after_cap]</local-name>
+            <parent-name>[annual.csv]</parent-name>
+            <remote-alias>missed_after_cap</remote-alias>
+            <ordinal>6</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>false</contains-null>
+            <object-id>[annual_33C1F51580A848059FDE90B2A8A637F7]</object-id>
+          </metadata-record>
+          <metadata-record class="column">
+            <remote-name>margin_usd_per_mw</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[margin_usd_per_mw]</local-name>
+            <parent-name>[annual.csv]</parent-name>
+            <remote-alias>margin_usd_per_mw</remote-alias>
+            <ordinal>7</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>false</contains-null>
+            <object-id>[annual_33C1F51580A848059FDE90B2A8A637F7]</object-id>
+          </metadata-record>
+        </metadata-records>
+      </connection>
+      <aliases enabled="yes" />
+      <column caption="Policy" name="[policy]" datatype="string" role="dimension" type="nominal" />
+      <column caption="Summer" name="[year]" datatype="integer" role="dimension" type="ordinal" />
+      <column caption="Calls" name="[calls]" datatype="integer" role="measure" type="quantitative" />
+      <column caption="Hits" name="[hits]" datatype="integer" role="measure" type="quantitative" />
+      <column caption="Wrong window" name="[wrong_hour]" datatype="integer" role="measure" type="quantitative" />
+      <column caption="No call" name="[no_call]" datatype="integer" role="measure" type="quantitative" />
+      <column caption="Misses after budget exhaustion" name="[missed_after_cap]" datatype="integer" role="measure" type="quantitative" />
+      <column caption="Contribution (USD per enrolled MW)" name="[margin_usd_per_mw]" datatype="real" role="measure" type="quantitative" default-format="c&quot;$&quot;#,##0.00;(&quot;$&quot;#,##0.00)" />
+      <column caption="Summer replay" name="[__tableau_internal_object_id__].[annual_33C1F51580A848059FDE90B2A8A637F7]" role="measure" datatype="table" type="quantitative" />
+      <layout dim-ordering="alphabetic" measure-ordering="alphabetic" show-structure="true" />
+      <style>
+        <style-rule element="mark">
+          <encoding attr="color" field="[none:policy:nk]" palette="tableau-10" type="palette">
+            <map to="#086A69">
+              <bucket>"Fixed"</bucket>
+            </map>
+            <map to="#AE421C">
+              <bucket>"Paced"</bucket>
+            </map>
+          </encoding>
+        </style-rule>
+      </style>
+      <object-graph>
+        <objects>
+          <object caption="Summer replay" id="annual_33C1F51580A848059FDE90B2A8A637F7">
+            <properties context="">
+              <relation connection="textscan.annual" name="annual.csv" table="[annual#csv]" type="table">
+                <columns header="yes" separator="," character-set="UTF-8" locale="en_US">
+                  <column datatype="string" name="policy" ordinal="0" />
+                  <column datatype="integer" name="year" ordinal="1" />
+                  <column datatype="integer" name="calls" ordinal="2" />
+                  <column datatype="integer" name="hits" ordinal="3" />
+                  <column datatype="integer" name="wrong_hour" ordinal="4" />
+                  <column datatype="integer" name="no_call" ordinal="5" />
+                  <column datatype="integer" name="missed_after_cap" ordinal="6" />
+                  <column datatype="real" name="margin_usd_per_mw" ordinal="7" />
+                </columns>
+              </relation>
+            </properties>
+          </object>
+        </objects>
+      </object-graph>
+    </datasource>
+  </datasources>
+  <worksheets>
+    <worksheet name="Summer contribution">
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run fontsize="13" fontcolor="#122B46" bold="true">Summer contribution</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource name="federated.ciso" caption="CISO summer replay" />
+          </datasources>
+          <datasource-dependencies datasource="federated.ciso">
+            <column caption="Policy" name="[policy]" datatype="string" role="dimension" type="nominal" />
+            <column caption="Summer" name="[year]" datatype="integer" role="dimension" type="ordinal" />
+            <column caption="Calls" name="[calls]" datatype="integer" role="measure" type="quantitative" />
+            <column caption="Hits" name="[hits]" datatype="integer" role="measure" type="quantitative" />
+            <column caption="Wrong window" name="[wrong_hour]" datatype="integer" role="measure" type="quantitative" />
+            <column caption="No call" name="[no_call]" datatype="integer" role="measure" type="quantitative" />
+            <column caption="Misses after budget exhaustion" name="[missed_after_cap]" datatype="integer" role="measure" type="quantitative" />
+            <column caption="Contribution (USD per enrolled MW)" name="[margin_usd_per_mw]" datatype="real" role="measure" type="quantitative" default-format="c&quot;$&quot;#,##0.00;(&quot;$&quot;#,##0.00)" />
+            <column-instance column="[policy]" derivation="None" name="[none:policy:nk]" pivot="key" type="nominal" />
+            <column-instance column="[year]" derivation="None" name="[none:year:ok]" pivot="key" type="ordinal" />
+            <column-instance column="[calls]" derivation="Sum" name="[sum:calls:qk]" pivot="key" type="quantitative" />
+            <column-instance column="[hits]" derivation="Sum" name="[sum:hits:qk]" pivot="key" type="quantitative" />
+            <column-instance column="[wrong_hour]" derivation="Sum" name="[sum:wrong_hour:qk]" pivot="key" type="quantitative" />
+            <column-instance column="[no_call]" derivation="Sum" name="[sum:no_call:qk]" pivot="key" type="quantitative" />
+            <column-instance column="[missed_after_cap]" derivation="Sum" name="[sum:missed_after_cap:qk]" pivot="key" type="quantitative" />
+            <column-instance column="[margin_usd_per_mw]" derivation="Sum" name="[sum:margin_usd_per_mw:qk]" pivot="key" type="quantitative" />
+          </datasource-dependencies>
+          <aggregation value="true" />
+        </view>
+        <style />
+        <panes>
+          <pane selection-relaxation-option="selection-relaxation-allow">
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Bar" />
+            <encodings>
+              <color column="[federated.ciso].[none:policy:nk]" />
+              <text column="[federated.ciso].[sum:margin_usd_per_mw:qk]" />
+              <tooltip column="[federated.ciso].[sum:calls:qk]" />
+              <tooltip column="[federated.ciso].[sum:hits:qk]" />
+              <tooltip column="[federated.ciso].[sum:wrong_hour:qk]" />
+              <tooltip column="[federated.ciso].[sum:no_call:qk]" />
+              <tooltip column="[federated.ciso].[sum:missed_after_cap:qk]" />
+            </encodings>
+            <customized-tooltip>
+              <formatted-text>
+                <run fontsize="10" fontcolor="#536779" bold="false">Summer   </run>
+                <run fontsize="10" fontcolor="#142F4B" bold="true">&lt;[federated.ciso].[none:year:ok]&gt;</run>
+                <run fontsize="10" fontcolor="#536779" bold="false">
+</run>
+                <run fontsize="10" fontcolor="#536779" bold="false">Policy   </run>
+                <run fontsize="10" fontcolor="#142F4B" bold="true">&lt;[federated.ciso].[none:policy:nk]&gt;</run>
+                <run fontsize="10" fontcolor="#536779" bold="false">
+</run>
+                <run fontsize="10" fontcolor="#536779" bold="false">Contribution (USD per enrolled MW)   </run>
+                <run fontsize="10" fontcolor="#142F4B" bold="true">&lt;[federated.ciso].[sum:margin_usd_per_mw:qk]&gt;</run>
+                <run fontsize="10" fontcolor="#536779" bold="false">
+</run>
+                <run fontsize="10" fontcolor="#536779" bold="false">Hits   </run>
+                <run fontsize="10" fontcolor="#142F4B" bold="true">&lt;[federated.ciso].[sum:hits:qk]&gt;</run>
+                <run fontsize="10" fontcolor="#536779" bold="false">
+</run>
+                <run fontsize="10" fontcolor="#536779" bold="false">Calls   </run>
+                <run fontsize="10" fontcolor="#142F4B" bold="true">&lt;[federated.ciso].[sum:calls:qk]&gt;</run>
+                <run fontsize="10" fontcolor="#536779" bold="false">
+</run>
+                <run fontsize="10" fontcolor="#536779" bold="false">Wrong window   </run>
+                <run fontsize="10" fontcolor="#142F4B" bold="true">&lt;[federated.ciso].[sum:wrong_hour:qk]&gt;</run>
+                <run fontsize="10" fontcolor="#536779" bold="false">
+</run>
+                <run fontsize="10" fontcolor="#536779" bold="false">No call   </run>
+                <run fontsize="10" fontcolor="#142F4B" bold="true">&lt;[federated.ciso].[sum:no_call:qk]&gt;</run>
+                <run fontsize="10" fontcolor="#536779" bold="false">
+</run>
+                <run fontsize="10" fontcolor="#536779" bold="false">Misses after budget exhaustion   </run>
+                <run fontsize="10" fontcolor="#142F4B" bold="true">&lt;[federated.ciso].[sum:missed_after_cap:qk]&gt;</run>
+              </formatted-text>
+            </customized-tooltip>
+            <style>
+              <style-rule element="mark">
+                <format attr="mark-labels-show" value="true" />
+                <format attr="mark-labels-cull" value="true" />
+                <format attr="mark-labels-mode" value="all" />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows>([federated.ciso].[none:year:ok] / [federated.ciso].[none:policy:nk])</rows>
+        <cols>[federated.ciso].[sum:margin_usd_per_mw:qk]</cols>
+      </table>
+      <simple-id uuid="{96785776-A4FD-5859-B7F7-9F84175DC28D}" />
+    </worksheet>
+    <worksheet name="Hits out of 10">
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run fontsize="13" fontcolor="#122B46" bold="true">Hits out of 10</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource name="federated.ciso" caption="CISO summer replay" />
+          </datasources>
+          <datasource-dependencies datasource="federated.ciso">
+            <column caption="Policy" name="[policy]" datatype="string" role="dimension" type="nominal" />
+            <column caption="Summer" name="[year]" datatype="integer" role="dimension" type="ordinal" />
+            <column caption="Calls" name="[calls]" datatype="integer" role="measure" type="quantitative" />
+            <column caption="Hits" name="[hits]" datatype="integer" role="measure" type="quantitative" />
+            <column caption="Wrong window" name="[wrong_hour]" datatype="integer" role="measure" type="quantitative" />
+            <column caption="No call" name="[no_call]" datatype="integer" role="measure" type="quantitative" />
+            <column caption="Misses after budget exhaustion" name="[missed_after_cap]" datatype="integer" role="measure" type="quantitative" />
+            <column caption="Contribution (USD per enrolled MW)" name="[margin_usd_per_mw]" datatype="real" role="measure" type="quantitative" default-format="c&quot;$&quot;#,##0.00;(&quot;$&quot;#,##0.00)" />
+            <column-instance column="[policy]" derivation="None" name="[none:policy:nk]" pivot="key" type="nominal" />
+            <column-instance column="[year]" derivation="None" name="[none:year:ok]" pivot="key" type="ordinal" />
+            <column-instance column="[calls]" derivation="Sum" name="[sum:calls:qk]" pivot="key" type="quantitative" />
+            <column-instance column="[hits]" derivation="Sum" name="[sum:hits:qk]" pivot="key" type="quantitative" />
+            <column-instance column="[wrong_hour]" derivation="Sum" name="[sum:wrong_hour:qk]" pivot="key" type="quantitative" />
+            <column-instance column="[no_call]" derivation="Sum" name="[sum:no_call:qk]" pivot="key" type="quantitative" />
+            <column-instance column="[missed_after_cap]" derivation="Sum" name="[sum:missed_after_cap:qk]" pivot="key" type="quantitative" />
+            <column-instance column="[margin_usd_per_mw]" derivation="Sum" name="[sum:margin_usd_per_mw:qk]" pivot="key" type="quantitative" />
+          </datasource-dependencies>
+          <aggregation value="true" />
+        </view>
+        <style />
+        <panes>
+          <pane selection-relaxation-option="selection-relaxation-allow">
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Bar" />
+            <encodings>
+              <color column="[federated.ciso].[none:policy:nk]" />
+              <text column="[federated.ciso].[sum:hits:qk]" />
+              <tooltip column="[federated.ciso].[sum:calls:qk]" />
+              <tooltip column="[federated.ciso].[sum:wrong_hour:qk]" />
+              <tooltip column="[federated.ciso].[sum:no_call:qk]" />
+              <tooltip column="[federated.ciso].[sum:missed_after_cap:qk]" />
+              <tooltip column="[federated.ciso].[sum:margin_usd_per_mw:qk]" />
+            </encodings>
+            <customized-tooltip>
+              <formatted-text>
+                <run fontsize="10" fontcolor="#536779" bold="false">Summer   </run>
+                <run fontsize="10" fontcolor="#142F4B" bold="true">&lt;[federated.ciso].[none:year:ok]&gt;</run>
+                <run fontsize="10" fontcolor="#536779" bold="false">
+</run>
+                <run fontsize="10" fontcolor="#536779" bold="false">Policy   </run>
+                <run fontsize="10" fontcolor="#142F4B" bold="true">&lt;[federated.ciso].[none:policy:nk]&gt;</run>
+                <run fontsize="10" fontcolor="#536779" bold="false">
+</run>
+                <run fontsize="10" fontcolor="#536779" bold="false">Contribution (USD per enrolled MW)   </run>
+                <run fontsize="10" fontcolor="#142F4B" bold="true">&lt;[federated.ciso].[sum:margin_usd_per_mw:qk]&gt;</run>
+                <run fontsize="10" fontcolor="#536779" bold="false">
+</run>
+                <run fontsize="10" fontcolor="#536779" bold="false">Hits   </run>
+                <run fontsize="10" fontcolor="#142F4B" bold="true">&lt;[federated.ciso].[sum:hits:qk]&gt;</run>
+                <run fontsize="10" fontcolor="#536779" bold="false">
+</run>
+                <run fontsize="10" fontcolor="#536779" bold="false">Calls   </run>
+                <run fontsize="10" fontcolor="#142F4B" bold="true">&lt;[federated.ciso].[sum:calls:qk]&gt;</run>
+                <run fontsize="10" fontcolor="#536779" bold="false">
+</run>
+                <run fontsize="10" fontcolor="#536779" bold="false">Wrong window   </run>
+                <run fontsize="10" fontcolor="#142F4B" bold="true">&lt;[federated.ciso].[sum:wrong_hour:qk]&gt;</run>
+                <run fontsize="10" fontcolor="#536779" bold="false">
+</run>
+                <run fontsize="10" fontcolor="#536779" bold="false">No call   </run>
+                <run fontsize="10" fontcolor="#142F4B" bold="true">&lt;[federated.ciso].[sum:no_call:qk]&gt;</run>
+                <run fontsize="10" fontcolor="#536779" bold="false">
+</run>
+                <run fontsize="10" fontcolor="#536779" bold="false">Misses after budget exhaustion   </run>
+                <run fontsize="10" fontcolor="#142F4B" bold="true">&lt;[federated.ciso].[sum:missed_after_cap:qk]&gt;</run>
+              </formatted-text>
+            </customized-tooltip>
+            <style>
+              <style-rule element="mark">
+                <format attr="mark-labels-show" value="true" />
+                <format attr="mark-labels-cull" value="true" />
+                <format attr="mark-labels-mode" value="all" />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows>([federated.ciso].[none:year:ok] / [federated.ciso].[none:policy:nk])</rows>
+        <cols>[federated.ciso].[sum:hits:qk]</cols>
+      </table>
+      <simple-id uuid="{8B34EBB7-3062-5F2B-B397-43A57230A8BB}" />
+    </worksheet>
+    <worksheet name="Calls out of 12">
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run fontsize="13" fontcolor="#122B46" bold="true">Calls out of 12</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource name="federated.ciso" caption="CISO summer replay" />
+          </datasources>
+          <datasource-dependencies datasource="federated.ciso">
+            <column caption="Policy" name="[policy]" datatype="string" role="dimension" type="nominal" />
+            <column caption="Summer" name="[year]" datatype="integer" role="dimension" type="ordinal" />
+            <column caption="Calls" name="[calls]" datatype="integer" role="measure" type="quantitative" />
+            <column caption="Hits" name="[hits]" datatype="integer" role="measure" type="quantitative" />
+            <column caption="Wrong window" name="[wrong_hour]" datatype="integer" role="measure" type="quantitative" />
+            <column caption="No call" name="[no_call]" datatype="integer" role="measure" type="quantitative" />
+            <column caption="Misses after budget exhaustion" name="[missed_after_cap]" datatype="integer" role="measure" type="quantitative" />
+            <column caption="Contribution (USD per enrolled MW)" name="[margin_usd_per_mw]" datatype="real" role="measure" type="quantitative" default-format="c&quot;$&quot;#,##0.00;(&quot;$&quot;#,##0.00)" />
+            <column-instance column="[policy]" derivation="None" name="[none:policy:nk]" pivot="key" type="nominal" />
+            <column-instance column="[year]" derivation="None" name="[none:year:ok]" pivot="key" type="ordinal" />
+            <column-instance column="[calls]" derivation="Sum" name="[sum:calls:qk]" pivot="key" type="quantitative" />
+            <column-instance column="[hits]" derivation="Sum" name="[sum:hits:qk]" pivot="key" type="quantitative" />
+            <column-instance column="[wrong_hour]" derivation="Sum" name="[sum:wrong_hour:qk]" pivot="key" type="quantitative" />
+            <column-instance column="[no_call]" derivation="Sum" name="[sum:no_call:qk]" pivot="key" type="quantitative" />
+            <column-instance column="[missed_after_cap]" derivation="Sum" name="[sum:missed_after_cap:qk]" pivot="key" type="quantitative" />
+            <column-instance column="[margin_usd_per_mw]" derivation="Sum" name="[sum:margin_usd_per_mw:qk]" pivot="key" type="quantitative" />
+          </datasource-dependencies>
+          <aggregation value="true" />
+        </view>
+        <style />
+        <panes>
+          <pane selection-relaxation-option="selection-relaxation-allow">
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Bar" />
+            <encodings>
+              <color column="[federated.ciso].[none:policy:nk]" />
+              <text column="[federated.ciso].[sum:calls:qk]" />
+              <tooltip column="[federated.ciso].[sum:hits:qk]" />
+              <tooltip column="[federated.ciso].[sum:wrong_hour:qk]" />
+              <tooltip column="[federated.ciso].[sum:no_call:qk]" />
+              <tooltip column="[federated.ciso].[sum:missed_after_cap:qk]" />
+              <tooltip column="[federated.ciso].[sum:margin_usd_per_mw:qk]" />
+            </encodings>
+            <customized-tooltip>
+              <formatted-text>
+                <run fontsize="10" fontcolor="#536779" bold="false">Summer   </run>
+                <run fontsize="10" fontcolor="#142F4B" bold="true">&lt;[federated.ciso].[none:year:ok]&gt;</run>
+                <run fontsize="10" fontcolor="#536779" bold="false">
+</run>
+                <run fontsize="10" fontcolor="#536779" bold="false">Policy   </run>
+                <run fontsize="10" fontcolor="#142F4B" bold="true">&lt;[federated.ciso].[none:policy:nk]&gt;</run>
+                <run fontsize="10" fontcolor="#536779" bold="false">
+</run>
+                <run fontsize="10" fontcolor="#536779" bold="false">Contribution (USD per enrolled MW)   </run>
+                <run fontsize="10" fontcolor="#142F4B" bold="true">&lt;[federated.ciso].[sum:margin_usd_per_mw:qk]&gt;</run>
+                <run fontsize="10" fontcolor="#536779" bold="false">
+</run>
+                <run fontsize="10" fontcolor="#536779" bold="false">Hits   </run>
+                <run fontsize="10" fontcolor="#142F4B" bold="true">&lt;[federated.ciso].[sum:hits:qk]&gt;</run>
+                <run fontsize="10" fontcolor="#536779" bold="false">
+</run>
+                <run fontsize="10" fontcolor="#536779" bold="false">Calls   </run>
+                <run fontsize="10" fontcolor="#142F4B" bold="true">&lt;[federated.ciso].[sum:calls:qk]&gt;</run>
+                <run fontsize="10" fontcolor="#536779" bold="false">
+</run>
+                <run fontsize="10" fontcolor="#536779" bold="false">Wrong window   </run>
+                <run fontsize="10" fontcolor="#142F4B" bold="true">&lt;[federated.ciso].[sum:wrong_hour:qk]&gt;</run>
+                <run fontsize="10" fontcolor="#536779" bold="false">
+</run>
+                <run fontsize="10" fontcolor="#536779" bold="false">No call   </run>
+                <run fontsize="10" fontcolor="#142F4B" bold="true">&lt;[federated.ciso].[sum:no_call:qk]&gt;</run>
+                <run fontsize="10" fontcolor="#536779" bold="false">
+</run>
+                <run fontsize="10" fontcolor="#536779" bold="false">Misses after budget exhaustion   </run>
+                <run fontsize="10" fontcolor="#142F4B" bold="true">&lt;[federated.ciso].[sum:missed_after_cap:qk]&gt;</run>
+              </formatted-text>
+            </customized-tooltip>
+            <style>
+              <style-rule element="mark">
+                <format attr="mark-labels-show" value="true" />
+                <format attr="mark-labels-cull" value="true" />
+                <format attr="mark-labels-mode" value="all" />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows>([federated.ciso].[none:year:ok] / [federated.ciso].[none:policy:nk])</rows>
+        <cols>[federated.ciso].[sum:calls:qk]</cols>
+      </table>
+      <simple-id uuid="{29988ADC-B2AD-5C9E-894C-6A0FF9A58F38}" />
+    </worksheet>
+  </worksheets>
+  <dashboards>
+    <dashboard name="Dispatch review">
+      <style />
+      <size maxwidth="1250" minwidth="1250" maxheight="690" minheight="690" sizing-mode="fixed" />
+      <datasources>
+        <datasource name="federated.ciso" caption="CISO summer replay" />
+      </datasources>
+      <zones>
+        <zone type-v2="layout-basic" id="1" x="0" y="0" w="100000" h="100000">
+          <zone type-v2="text" id="2" x="0" y="0" h="15000" w="100000">
+            <formatted-text>
+              <run fontsize="10" fontcolor="#086A69" bold="true">CALIFORNIA ISO     /     JUL–SEP  2022–25     /     DEMAND RESPONSE
+</run>
+              <run fontsize="19" fontcolor="#122B46" bold="true">What did one extra peak hit cost?</run>
+              <run fontsize="11" fontcolor="#31485A" bold="false">
+Pacing needed 12 more calls for one additional hit. The trade-off was $2,550 less per MW over four summers.</run>
+            </formatted-text>
+            <zone-style>
+              <format attr="background-color" value="#F0F5F7" />
+              <format attr="padding" value="10" />
+            </zone-style>
+          </zone>
+          <zone id="3" x="0" y="15000" w="46000" h="75500" name="Summer contribution" show-title="true">
+            <zone-style>
+              <format attr="padding" value="8" />
+            </zone-style>
+          </zone>
+          <zone id="4" x="46000" y="15000" w="27000" h="75500" name="Hits out of 10" show-title="true">
+            <zone-style>
+              <format attr="padding" value="8" />
+            </zone-style>
+          </zone>
+          <zone id="5" x="73000" y="15000" w="27000" h="75500" name="Calls out of 12" show-title="true">
+            <zone-style>
+              <format attr="padding" value="8" />
+            </zone-style>
+          </zone>
+          <zone type-v2="text" id="6" x="0" y="90500" h="9500" w="100000">
+            <formatted-text>
+              <run fontsize="10" fontcolor="#122B46" bold="true">USD per enrolled MW     /     3 hours per call     /     85% delivery     /     $250 per MWh curtailed     /     Illustrative contract
+</run>
+              <run fontsize="10" fontcolor="#31485A" bold="false">Hover over any bar for the missed peaks. Source   U.S. EIA-930 day-ahead forecasts and adjusted demand.</run>
+            </formatted-text>
+            <zone-style>
+              <format attr="background-color" value="#F0F5F7" />
+              <format attr="padding" value="10" />
+            </zone-style>
+          </zone>
+        </zone>
+      </zones>
+      <simple-id uuid="{56D04DF8-E55E-5B22-9C23-58F1C65E9DC9}" />
+    </dashboard>
+  </dashboards>
+  <windows source-height="30">
+    <window name="Summer contribution" class="worksheet">
+      <cards>
+        <edge name="left">
+          <strip size="160">
+            <card type="pages" />
+            <card type="filters" />
+            <card type="marks" />
+          </strip>
+        </edge>
+        <edge name="top">
+          <strip size="2147483647">
+            <card type="columns" />
+          </strip>
+          <strip size="2147483647">
+            <card type="rows" />
+          </strip>
+          <strip size="2147483647">
+            <card type="title" />
+          </strip>
+        </edge>
+      </cards>
+      <viewpoint>
+        <zoom type="entire-view" />
+      </viewpoint>
+      <simple-id uuid="{04B2F75C-8F59-516C-9DFF-72DFFB55AF78}" />
+    </window>
+    <window name="Hits out of 10" class="worksheet">
+      <cards>
+        <edge name="left">
+          <strip size="160">
+            <card type="pages" />
+            <card type="filters" />
+            <card type="marks" />
+          </strip>
+        </edge>
+        <edge name="top">
+          <strip size="2147483647">
+            <card type="columns" />
+          </strip>
+          <strip size="2147483647">
+            <card type="rows" />
+          </strip>
+          <strip size="2147483647">
+            <card type="title" />
+          </strip>
+        </edge>
+      </cards>
+      <viewpoint>
+        <zoom type="entire-view" />
+      </viewpoint>
+      <simple-id uuid="{14685E1C-EEF2-5D7E-A4E6-2228C78C226C}" />
+    </window>
+    <window name="Calls out of 12" class="worksheet">
+      <cards>
+        <edge name="left">
+          <strip size="160">
+            <card type="pages" />
+            <card type="filters" />
+            <card type="marks" />
+          </strip>
+        </edge>
+        <edge name="top">
+          <strip size="2147483647">
+            <card type="columns" />
+          </strip>
+          <strip size="2147483647">
+            <card type="rows" />
+          </strip>
+          <strip size="2147483647">
+            <card type="title" />
+          </strip>
+        </edge>
+      </cards>
+      <viewpoint>
+        <zoom type="entire-view" />
+      </viewpoint>
+      <simple-id uuid="{433E85C6-14FB-511D-ACF7-F5ADF276DB1E}" />
+    </window>
+    <window name="Dispatch review" maximized="true" class="dashboard">
+      <viewpoints>
+        <viewpoint name="Summer contribution">
+          <zoom type="entire-view" />
+        </viewpoint>
+        <viewpoint name="Hits out of 10">
+          <zoom type="entire-view" />
+        </viewpoint>
+        <viewpoint name="Calls out of 12">
+          <zoom type="entire-view" />
+        </viewpoint>
+      </viewpoints>
+      <active id="-1" />
+      <simple-id uuid="{264259F1-F2ED-5A15-983B-CB91FBAEF4E4}" />
+    </window>
+  </windows>
+</workbook>

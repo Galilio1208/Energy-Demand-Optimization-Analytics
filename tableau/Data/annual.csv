@@ -1,0 +1,9 @@
+policy,year,calls,hits,wrong_hour,no_call,missed_after_cap,margin_usd_per_mw
+Fixed,2022,12,8,0,2,2,15150.00
+Fixed,2023,9,6,2,2,0,6862.50
+Fixed,2024,12,5,0,5,5,-150.00
+Fixed,2025,2,2,0,8,0,-9075.00
+Paced,2022,12,5,0,5,5,-150.00
+Paced,2023,11,5,1,4,0,487.50
+Paced,2024,12,7,0,3,2,10050.00
+Paced,2025,12,5,1,4,0,-150.00

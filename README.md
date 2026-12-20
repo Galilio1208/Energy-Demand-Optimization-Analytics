@@ -1,5 +1,7 @@
 # California grid peaks · When should customers cut demand?
 
+[![Verify analysis](https://github.com/Galilio1208/Energy-Demand-Optimization-Analytics/actions/workflows/analysis.yml/badge.svg?branch=main)](https://github.com/Galilio1208/Energy-Demand-Optimization-Analytics/actions/workflows/analysis.yml) · [Portfolio](https://galilio1208.github.io/Galilio1208/) · [Business requirements and acceptance tests](BUSINESS_CASE.md) · [Live dashboard](https://galilio1208.github.io/Galilio1208/dashboards/energy.html)
+
 [Saurabh Malik](https://github.com/Galilio1208) · Python · pandas · SQLite · Tableau · Excel · [Download project ZIP](https://github.com/Galilio1208/Energy-Demand-Optimization-Analytics/archive/refs/heads/main.zip)
 
 **Covering one more peak took twelve extra calls.** For a demand response operator limited to twelve three-hour events each summer, a fixed trigger earned **$637.50 more per MW per summer** on average in this replay. Adjusting the trigger as the season progressed reduced the worst modeled loss from $9,075 to $150 per MW.

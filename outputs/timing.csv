@@ -1,0 +1,9 @@
+year,policy,calls,historical_first_he,historical_hits,forecast_hits,historical_usd_per_mw,forecast_usd_per_mw,timing_difference_usd_per_mw
+2022,Fixed,12,16,1,8,-20550.00,15150.00,35700.00
+2022,Paced,12,16,0,5,-25650.00,-150.00,25500.00
+2023,Fixed,9,17,2,6,-13537.50,6862.50,20400.00
+2023,Paced,11,17,2,5,-14812.50,487.50,15300.00
+2024,Fixed,12,18,5,5,-150.00,-150.00,0.00
+2024,Paced,12,18,7,7,10050.00,10050.00,0.00
+2025,Fixed,2,18,2,2,-9075.00,-9075.00,0.00
+2025,Paced,12,18,6,5,4950.00,-150.00,-5100.00

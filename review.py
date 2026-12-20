@@ -18,6 +18,27 @@ def review(output=ROOT / "outputs"):
         raise ValueError("Missing or unexpected policy years")
     if annual.isna().any().any() or daily.drop(columns="first_he").isna().any().any():
         raise ValueError("Unexpected null values")
+    # A ledger can balance financially despite having the wrong date or call hour.
+    # Check input provenance and reconstruct calls before the SQL settlement audit.
+    from analysis import load, schedule
+    source = load()
+    for policy, year in sorted(keys):
+        dates = source.index[source.index.year == year]
+        selected = daily.loc[(daily.policy == policy) & daily.date.str.startswith(str(year))]
+        observed = selected.set_index("date").sort_index()
+        if not observed.index.equals(dates.strftime("%Y-%m-%d")):
+            raise ValueError(f"Invalid calendar for {policy} {year}")
+        inputs = source.loc[dates]
+        if not observed[inputs.columns].eq(inputs.to_numpy()).all().all():
+            raise ValueError(f"Source mismatch for {policy} {year}")
+        history = source[source.index.year.isin(range(year - 3, year))]
+        plan = schedule(history.forecast_mw, inputs[["forecast_mw", "forecast_he"]], policy)
+        plan.index = observed.index
+        try:
+            pd.testing.assert_frame_equal(observed[plan.columns], plan, check_dtype=False,
+                                          atol=0.000501, rtol=0)
+        except AssertionError as err:
+            raise ValueError(f"Schedule mismatch for {policy} {year}") from err
     with closing(sqlite3.connect(":memory:")) as db:
         daily.to_sql("decisions", db, index=False)
         annual.to_sql("annual", db, index=False)

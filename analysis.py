@@ -30,13 +30,17 @@ def load(path=ROOT / "data/daily_peaks.csv"):
     for field in ("actual", "forecast"):
         if not data[field + "_he"].isin(range(1, 25)).all():
             raise ValueError("Invalid hour ending")
-        if not data[field + "_mw"].gt(0).all():
+        if not (data[field + "_mw"].gt(0) & np.isfinite(data[field + "_mw"])).all():
             raise ValueError("Invalid MW")
+    if not data.adjusted_hours.isin(range(25)).all():
+        raise ValueError("Invalid adjustment count")
     return data
 
 
 def schedule(history, forecast, policy, budget=BUDGET):
     """Only prior summers and the current day's forecast inform each call."""
+    if not isinstance(budget, int) or isinstance(budget, bool) or budget < 0:
+        raise ValueError("Expected a nonnegative integer call limit")
     if policy not in POLICIES:
         raise ValueError(policy)
     remaining = budget
@@ -119,6 +123,8 @@ if __name__ == "__main__":
         "mean_usd_per_mw", "worst_usd_per_mw"
     ]).to_csv(OUT / "sensitivity.csv", index=False, float_format="%.2f")
     render(summary, OUT / "summer.svg")
+    from timing import timing_comparison
+    timing_comparison(data, ledger).to_csv(OUT / "timing.csv", index=False, float_format="%.2f")
     from review import review
 
     review()

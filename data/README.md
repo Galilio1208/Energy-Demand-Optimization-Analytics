@@ -18,3 +18,7 @@ Hour ending 19 represents 18:00–19:00 local time. Maxima use the earliest tied
 Each row in [daily_decisions.csv](../outputs/daily_decisions.csv) represents one policy and date. `remaining` measures the budget before that day's decision. The trigger uses the unrounded threshold, exported to three decimals. A blank `first_he` means no dispatch. With a value of 18, the event runs from 17:00 to 20:00. Target status is assigned only after the season.
 
 Outcomes separate covered target hours (`Hit`), calls on target days outside the realized peak hour (`Wrong hour`), target days without an event (`No call`), other dispatched days (`Off-target`) and remaining days (`Idle`). In [annual.csv](../outputs/annual.csv), `missed_after_cap` is a subset of `no_call`. The [monthly audit](../outputs/monthly.csv) separates cap exhaustion from days below the forecast threshold.
+
+## Timing control
+
+Each row of [timing.csv](../outputs/timing.csv) holds a policy's call dates fixed for one test summer. The historical counterfactual uses one three-hour block for all calls. `historical_first_he` is the first hour ending in that block, so 16 means 15:00–18:00 Pacific daylight time. The difference column subtracts historical-window contribution from forecast-window contribution, in USD per enrolled MW. The historical fit uses adjusted demand from prior summers. All three-hour windows carry the same cost in this comparison.

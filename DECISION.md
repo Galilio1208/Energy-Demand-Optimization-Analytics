@@ -23,6 +23,12 @@ The two strategies break even against one another at **$166.67 per MWh** ($5,100
 
 [September accounts for 16 of 40 target days](outputs/monthly.csv). Pacing adds ten September calls and covers two additional September peaks. It still runs out of events before seven September targets. A separate reserve for late-season events deserves a prospective test. Choosing the reserve size using the same four seasons would weaken the evidence.
 
+## Two decisions for contract negotiations
+
+First, check the operator’s right to move the dispatch window. Holding call dates fixed, [forecast timing](outputs/timing.csv) improves fixed-trigger contribution by $56,100 per MW over four summers compared with a window based on historical peaks. The entire gain occurs in the first two summers. Avoid committing to a recurring flexibility premium on that evidence alone.
+
+Second, compare each bid with declining the contract. At $250/MWh with an $18/kW fee, the mean contribution reaches zero at **72.2% delivery for fixed** and **74.4% for paced**, before overhead. Divide the seasonal fee by the mean credit less variable cost at full delivery to obtain each threshold. A ranking between two loss-making options is insufficient grounds to enrol.
+
 ## What could overturn the decision
 
 - **Weather mix.** The fixed rule wins in 2022 and 2023. The paced rule wins in 2024 and 2025. Remove 2022 from the four-year comparison and pacing leads by $4,250 per MW per summer. Remove 2025 and fixed leads by $3,825. These are arithmetic omissions of annual scores with the training windows left intact.

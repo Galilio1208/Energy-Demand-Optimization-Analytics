@@ -2,7 +2,7 @@
 
 [Saurabh Malik](https://github.com/Galilio1208) · Python · pandas · SQLite · Tableau · Excel · [Download project ZIP](https://github.com/Galilio1208/Energy-Demand-Optimization-Analytics/archive/refs/heads/main.zip)
 
-**Covering one more peak took twelve extra calls.** For a demand response operator limited to twelve three-hour events each summer, a fixed trigger earned **$638 more per MW per summer** on average in this replay. Adjusting the trigger as the season progressed reduced the worst modeled loss from $9,075 to $150 per MW.
+**Covering one more peak took twelve extra calls.** For a demand response operator limited to twelve three-hour events each summer, a fixed trigger earned **$637.50 more per MW per summer** on average in this replay. Adjusting the trigger as the season progressed reduced the worst modeled loss from $9,075 to $150 per MW.
 
 [Executive decision memo](DECISION.md) · [Annual results](outputs/annual.csv) · [Daily decisions](outputs/daily_decisions.csv) · [Data provenance](data/README.md)
 
@@ -33,6 +33,17 @@ Keep the fixed rule as the financial benchmark and run both policies in parallel
 
 The [SQLite audit](audit.sql) highlights the scheduling constraint. September accounted for 16 of 40 target days. Pacing added ten calls in September but covered only two more peaks that month. Seven September peaks still fell after the event budget ran out. [Review the monthly breakdown](outputs/monthly.csv).
 
+## Is the forecast hour worth using?
+
+A [separate timing test](outputs/timing.csv) holds each rule’s call dates and costs fixed. Before each summer, choose the three-hour window that would have covered the most peak hours on the ten highest-demand days of each of the previous three summers. Break ties in favour of the earliest start. Compare that window with one centred on each day’s forecast peak.
+
+| Trigger | Hits using the historical window | Hits using forecast timing | Difference in modeled contribution over four summers per MW |
+| --- | ---: | ---: | ---: |
+| Fixed | 10 | 21 | +$56,100 |
+| Paced | 15 | 22 | +$35,700 |
+
+**All the positive difference came in 2022 and 2023.** Both methods tied in 2024. In 2025 the historical window caught one more peak under the paced rule. The business case for flexible timing depends on whether peak hours keep shifting. In a pilot, record the value of changing the hour separately from changing the day.
+
 ## How the replay works
 
 1. For each July–September test season, use only the three prior summers of daily peak forecasts to set a reference distribution. The first test in 2022 uses 2019–2021.
@@ -58,7 +69,7 @@ python tableau/package.py
 python -m unittest -v
 ```
 
-[analysis.py](analysis.py) rebuilds the annual scores, ledger, sensitivity grid and chart. It runs [review.py](review.py) to reconstruct the settlement calendar in SQLite, reconcile 736 decisions with eight annual results and produce the monthly breakdown. Run `python review.py` to audit existing exports separately.
+[analysis.py](analysis.py) rebuilds the annual scores, ledger, sensitivity grid, [timing comparison](timing.py) and chart. It runs [review.py](review.py) to match dates and dispatch hours against source forecasts, reconstruct the settlement calendar in SQLite, reconcile 736 decisions with eight annual results and produce the monthly breakdown. Run `python review.py` to audit existing exports separately.
 
 To refresh the input from EIA, run `python fetch.py` before the replay. It downloads about 300 MB into temporary storage and replaces the compact daily file. Keep the included version to reproduce the published figures.
 

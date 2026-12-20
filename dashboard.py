@@ -13,6 +13,13 @@ def scenarios():
     data = model.load()
     annual = pd.read_csv(model.OUT / "annual.csv")
     sensitivity = pd.read_csv(model.OUT / "sensitivity.csv")
+    expected = pd.MultiIndex.from_product([
+        model.POLICIES, (8, 12, 16), (100, 150, 200, 250, 300, 400), (0.70, 0.85, 1.0)
+    ])
+    index = pd.MultiIndex.from_frame(sensitivity[["policy", "cap", "usd_per_mwh", "delivery"]])
+    if (sensitivity.isna().any().any() or not index.is_unique
+            or len(index) != len(expected) or not index.isin(expected).all()):
+        raise ValueError("Missing, duplicate or unexpected sensitivity cases")
     frames = []
     for budget in [8, 12, 16]:
         _, calculated = model.backtest(data, budget)
@@ -23,7 +30,9 @@ def scenarios():
             group = calculated[calculated.policy == row.policy]
             pnl = model.margin(group.hits, group.calls, cost=row.usd_per_mwh,
                                delivery=row.delivery)
-            if (abs(row.mean_usd_per_mw - pnl.mean()) > 0.006
+            if (abs(row.avg_calls - group.calls.mean()) > 0.006
+                    or abs(row.avg_hits - group.hits.mean()) > 0.006
+                    or abs(row.mean_usd_per_mw - pnl.mean()) > 0.006
                     or abs(row.worst_usd_per_mw - pnl.min()) > 0.006):
                 raise ValueError(f"Scenario differs from published summary for {row}")
         frames.append(calculated.assign(cap=budget))
@@ -234,7 +243,10 @@ function render(){
    "The worst observed margin is <b>"+money(Math.abs(a.worst-b.worst))+"</b> per MW higher under <b>"+floor+"</b>.";
  get("insight").innerHTML=lead+" "+risk+(Math.max(a.mean,b.mean)<0?" Both average a loss.":"");
  const crossover=(b.hits-a.hits)*data.credit*1000/(data.targets*(b.calls-a.calls)*data.hours);
- get("break").textContent="Paced earns more on average below $"+crossover.toFixed(2)+"/MWh. Fixed earns more above it.";
+ const switches = crossover>=100 && crossover<=400;
+ get("break").textContent=switches
+   ? "Paced earns more on average below $"+crossover.toFixed(2)+"/MWh. Fixed earns more above it."
+   : "Paced earns more on average throughout the $100–400/MWh range. The rules tie at $"+crossover.toFixed(2)+"/MWh.";
  get("summary").innerHTML=[["Mean margin / MW","mean"],["Worst margin / MW","worst"],
    ["Peak hits out of 40","hits"],["Total calls","calls"]].map(([label,key])=>
    '<div class="kpi"><h2>'+label+'</h2>'+[a,b].map(r=>'<div class="pair '+r.policy.toLowerCase()+

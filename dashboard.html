@@ -197,7 +197,10 @@ function render(){
    "The worst observed margin is <b>"+money(Math.abs(a.worst-b.worst))+"</b> per MW higher under <b>"+floor+"</b>.";
  get("insight").innerHTML=lead+" "+risk+(Math.max(a.mean,b.mean)<0?" Both average a loss.":"");
  const crossover=(b.hits-a.hits)*data.credit*1000/(data.targets*(b.calls-a.calls)*data.hours);
- get("break").textContent="Paced earns more on average below $"+crossover.toFixed(2)+"/MWh. Fixed earns more above it.";
+ const switches = crossover>=100 && crossover<=400;
+ get("break").textContent=switches
+   ? "Paced earns more on average below $"+crossover.toFixed(2)+"/MWh. Fixed earns more above it."
+   : "Paced earns more on average throughout the $100–400/MWh range. The rules tie at $"+crossover.toFixed(2)+"/MWh.";
  get("summary").innerHTML=[["Mean margin / MW","mean"],["Worst margin / MW","worst"],
    ["Peak hits out of 40","hits"],["Total calls","calls"]].map(([label,key])=>
    '<div class="kpi"><h2>'+label+'</h2>'+[a,b].map(r=>'<div class="pair '+r.policy.toLowerCase()+

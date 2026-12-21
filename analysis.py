@@ -128,3 +128,6 @@ if __name__ == "__main__":
     from review import review
 
     review()
+    from repeat_dispatch import run as stress_delivery
+
+    stress_delivery()

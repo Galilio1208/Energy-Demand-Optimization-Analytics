@@ -28,3 +28,9 @@ For a desktop acceptance check, open the package away from the source folder. Co
 | 2022 fixed | $15,150 | 8 | 12 |
 | 2025 fixed | −$9,075 | 2 | 2 |
 | 2025 paced | −$150 | 5 | 12 |
+
+## Release tests
+
+Run `python -m unittest test_dispatch_stress.DistributionTests -v` from the project root to inspect the shipped workbook before rebuilding. The tests compare the stored XML and CSV with the editable sources, check that year and policy are present on every sheet and verify the exact measure on each axis and label. Negative tests substitute a different valid measure and a stale CSV to confirm both fail.
+
+The [repeat-delivery scenarios](../outputs/repeat_scenarios.csv) have a different grain. Keep them separate from the eight annual rows in this workbook.

@@ -2,6 +2,8 @@
 
 [![Verify analysis](https://github.com/Galilio1208/Energy-Demand-Optimization-Analytics/actions/workflows/analysis.yml/badge.svg?branch=main)](https://github.com/Galilio1208/Energy-Demand-Optimization-Analytics/actions/workflows/analysis.yml) · [Portfolio](https://galilio1208.github.io/Galilio1208/) · [Business requirements and acceptance tests](BUSINESS_CASE.md) · [Live dashboard](https://galilio1208.github.io/Galilio1208/dashboards/energy.html)
 
+[Interactive case study](https://galilio1208.github.io/Galilio1208/cases/energy.html) · [2-minute walkthrough](https://galilio1208.github.io/Galilio1208/cases/energy.html#film) · [Implementation, requirements and UAT](IMPLEMENTATION.md) · [Tableau workbook](tableau/Dispatch.twbx)
+
 [Saurabh Malik](https://github.com/Galilio1208) · Python · pandas · SQLite · Tableau · Excel · [Download project ZIP](https://github.com/Galilio1208/Energy-Demand-Optimization-Analytics/archive/refs/heads/main.zip)
 
 **Covering one more peak took twelve extra calls.** For a demand response operator limited to twelve three-hour events each summer, a fixed trigger earned **$637.50 more per MW per summer** on average in this replay. Adjusting the trigger as the season progressed reduced the worst modeled loss from $9,075 to $150 per MW.
@@ -34,6 +36,12 @@ Keep the fixed rule as the financial benchmark and run both policies in parallel
 | Worst summer per enrolled MW | −$9,075 | −$150 |
 
 The [SQLite audit](audit.sql) highlights the scheduling constraint. September accounted for 16 of 40 target days. Pacing added ten calls in September but covered only two more peaks that month. Seven September peaks still fell after the event budget ran out. [Review the monthly breakdown](outputs/monthly.csv).
+
+## What if customers deliver less on consecutive days?
+
+The fixed rule relies on repeat calls for **16 of 21 hits**. Pacing relies on them for **13 of 22**. Hold the first day at 85% delivery and lower each immediately consecutive event to 70%. At $250/MWh, the average lead flips to paced by $150 per MW per summer. With $2,000 of seasonal overhead per MW, both strategies lose money on average.
+
+The [60 repeat-delivery comparisons](outputs/repeat_scenarios.csv) include skipping the contract altogether. [Review the decision rules](IMPLEMENTATION.md#the-decision-turns-on-repeat-delivery) before using a flat delivery rate in the dashboard.
 
 ## Is the forecast hour worth using?
 
@@ -71,7 +79,7 @@ python tableau/package.py
 python -m unittest -v
 ```
 
-[analysis.py](analysis.py) rebuilds the annual scores, ledger, sensitivity grid, [timing comparison](timing.py) and chart. It runs [review.py](review.py) to match dates and dispatch hours against source forecasts, reconstruct the settlement calendar in SQLite, reconcile 736 decisions with eight annual results and produce the monthly breakdown. Run `python review.py` to audit existing exports separately.
+[analysis.py](analysis.py) rebuilds the annual scores, ledger, sensitivity grid, [timing comparison](timing.py) and chart. It runs [review.py](review.py) to match dates and dispatch hours against source forecasts, reconstruct the settlement calendar in SQLite, reconcile 736 decisions with eight annual results and produce the monthly breakdown. [Repeat delivery](repeat_dispatch.py) then rebuilds exposure counts and the financial stress cases from the verified ledger. Run `python review.py` to audit existing exports separately.
 
 To refresh the input from EIA, run `python fetch.py` before the replay. It downloads about 300 MB into temporary storage and replaces the compact daily file. Keep the included version to reproduce the published figures.
 
